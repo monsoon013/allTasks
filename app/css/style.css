@@ -20,6 +20,7 @@ body{
     background-color: var(--bg-input);
     font-family: var(--font-body);
     color: var(--primary-text-color);
+    min-width: 100vh;
     h1,h2,h3,h4,h5 {
         font-family: var(--heading-fonts);
         font-weight: 600;
@@ -40,9 +41,25 @@ header{
     display: flex;
     flex-direction: column;
     justify-content: space-around;
-    #menu{
+    #menu ul{
         display: flex;
         flex-direction: row;
+        li{
+            padding: 1.5rem 2rem;
+            list-style-type: none;
+            a{
+                color: #000;
+                text-decoration: none;
+                &:hover{
+                    color: #fff;
+                    text-decoration: underline;
+                }
+                &:focus{
+                    text-decoration: underline;
+                }
+            }
+
+        }
     }
 
 }
@@ -50,9 +67,11 @@ header{
 main{
     #project{
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
         align-content: start;
-        gap:3rem;
+        justify-content: space-around;
+        padding: 4rem 2rem;
+        
 
     }
 }
