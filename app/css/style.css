@@ -39,8 +39,8 @@ body{
 header{
     background-color: var(--primary-color);
     display: flex;
-    flex-direction: column;
-    justify-content: space-around;
+    flex-direction: row;
+    justify-content: space-between;
     #menu ul{
         display: flex;
         flex-direction: row;
@@ -60,6 +60,13 @@ header{
             }
 
         }
+    }
+    .profile{
+        display: flex;
+        flex-direction: row;
+        padding: 1.5rem 2rem;
+        align-content: center;
+        
     }
 
 }
