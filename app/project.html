@@ -23,7 +23,8 @@
             </ul>
         </nav>
         <div class="profile">
-<a href="#" id="createTask">Crear Tarea</a>
+<button id="createTask">Crear Tarea</button>
+
 <a href="#" id="profilePic">Profile</a>
 
         </div>
@@ -62,6 +63,21 @@
             </div>
         </section>
     </main>
+
+    <div id="newTask" class="overlay">
+        <div class="modal">
+            <label>Nombre de la nueva tarea</label>
+            <input type="text" id="nameTask" placeholder="Nombre">
+            <p class="error" hidden>* Tienes que añadir un título</p>
+            <label>Descripción</label>
+            <input type="text" id="descTask" placeholder="Descripción">
+            <p class="error" hidden>* Tienes que añadir una descripción</p>
+            <div class="botones">
+                <button type="button" id="createCard">Crear tarjeta</button>            
+            </div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
     
 </body>
 </html>
