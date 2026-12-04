@@ -6,6 +6,7 @@
     <title>Proyecto </title>
     <link rel="stylesheet" href="css/globals.css">
     <link rel="stylesheet" href="css/style.css">
+    <link href=" https://cdn.jsdelivr.net/npm/dragula@3.7.3/dist/dragula.min.css " rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
@@ -68,15 +69,15 @@
         <form id="modal">
             <label>Nombre de la nueva tarea</label>
             <input type="text" id="nameTask" placeholder="Nombre">
-            <p id="error" hidden>* Tienes que añadir un título</p>
+            <p id="errorTit" hidden>* Tienes que añadir un título</p>
             <label>Descripción</label>
-            <input type="text" id="descTask" placeholder="Descripción">
-            <p id="error" hidden>* Tienes que añadir una descripción</p>
+            <textarea type="text" id="descTask" placeholder="Descripción"></textarea>
             <div class="botones">
                 <button type="button" id="createCard">Crear tarjeta</button>            
             </div>
         </form>
     </div>
+    <script src='https://cdn.jsdelivr.net/npm/dragula@3.7.3/dist/dragula.min.js'></script>
     <script src="js/script.js"></script>
     
 </body>

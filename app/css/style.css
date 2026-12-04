@@ -85,6 +85,7 @@ main{
 
 .states{
     min-width: 20rem;
+    min-height: 20rem;
 }
 
 .state-header{
@@ -95,12 +96,12 @@ main{
     }
 }
 
-#displayIdeas {
+#displayIdeas, #displayToDo, #displayDoing, #displayDone {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   padding: 1rem 2rem;
-  
+  min-height: 20rem;
 }
 
 .overlay{
@@ -118,13 +119,14 @@ main{
 }
 
 #modal{
-    background: #ffffff;
+    background: var(--bg-card);
     padding: 3vw;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
     border-radius: 5px;
     max-width: 90%;
-    text-align: center;
-    background: #ffffff;
-    border: 3px solid #CDBB21;
+    text-align: left;
 }
 
 .task{
@@ -135,6 +137,7 @@ main{
     border-radius: 1rem;
     border: 1px solid #b3b3b3;
     text-align: left;
+    cursor: grab;
     h3{
         font-weight: 700;
         font-size: 1rem;
@@ -148,3 +151,20 @@ main{
 #error{
     color: red;
 }
+
+.task-idea h3::before,
+.task-todo h3::before,
+.task-doing h3::before,
+.task-done h3::before{
+    content: '';
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    margin-right: 0.4em;
+}
+
+.task-idea h3::before {background: var(--bg-idea-tag);}
+.task-todo h3::before {background: var(--bg-todo-tag);}
+.task-doing h3::before {background: var(--bg-doing-tag);}
+.task-done h3::before {background: var(--bg-done-tag);}
