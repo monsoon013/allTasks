@@ -48,8 +48,6 @@ function newC(){
         newTasks.addEventListener('click', addT);
         let createT = document.getElementById('createTask');
         createT.addEventListener('click', newT);
-
-        newList.appendChild(newT());
         
         
     }
@@ -63,11 +61,18 @@ function addT(e){
 
 function newT(){
     let nameT = document.getElementById('nameTask').value;
-    let cop = document.getElementById('taskList').content.cloneNode(true);
-    cop.querySelector('.name-task').textContent = nameT;
-    console.log(nameT);
-    document.getElementById("newTask").classList.remove('activo');
-    return cop;
+    if("content" in document.createElement("template")){
+        let list = document.querySelector('#taskList'),
+            uls = list.content.querySelectorAll('.name-task');
+        console.log(nameT);
+        uls.textContent = nameT;
+        let lis = document.querySelector('#tList');
+        let clone = document.importNode(list.content, true);
+        lis.appendChild(clone);
+        
+    }
+
+
 }
 
 
