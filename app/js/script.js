@@ -24,10 +24,12 @@ function newC(){
     let desc = document.createElement('p');
     let newCard = document.createElement("div");
     let newTasks = document.createElement('button');
+    let newList = document.createElement('ul');
 
     newTasks.setAttribute('id', 'btnTask');
     newTasks.innerHTML = "+ Tareas";
     newCard.setAttribute("class", "card");
+    newList.setAttribute('id', 'tList');
     title.innerHTML = document.getElementById("nameCard").value;
     desc.innerHTML = document.getElementById("descCard").value;
     
@@ -38,6 +40,7 @@ function newC(){
         newCard.setAttribute('id', "tarjeta_" + counter++);
         newCard.appendChild(title);
         newCard.appendChild(desc);
+        newCard.appendChild(newList);
         newCard.appendChild(newTasks);
         displayIdeas.appendChild(newCard);
         document.getElementById("newCard").classList.remove('activo');  
@@ -45,6 +48,8 @@ function newC(){
         newTasks.addEventListener('click', addT);
         let createT = document.getElementById('createTask');
         createT.addEventListener('click', newT);
+
+        newList.appendChild(newT());
         
         
     }
@@ -52,14 +57,17 @@ function newC(){
 }
 
 function addT(e){
-    e.target.closest('#btnTask');
+    e.target.closest('.card');
     document.getElementById("newTask").classList.add('activo');            
 }
 
 function newT(){
-    let list = document.createElement('ul');
-    let item = document.createElement('li');
-    let name = document.createElement('label');
+    let nameT = document.getElementById('nameTask').value;
+    let cop = document.getElementById('taskList').content.cloneNode(true);
+    cop.querySelector('.name-task').textContent = nameT;
+    console.log(nameT);
+    document.getElementById("newTask").classList.remove('activo');
+    return cop;
 }
 
 
