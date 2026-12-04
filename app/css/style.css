@@ -104,7 +104,7 @@ main{
   min-height: 20rem;
 }
 
-.overlay{
+.overlay, .overlayTask{
     display: none;
     position: fixed;
     inset: 0;
@@ -112,13 +112,13 @@ main{
     z-index: 2;
 }
 
-.overlay.activo{
+.overlay.activo, .overlayTask.activo{
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-#modal{
+#modal, #modalT{
     background: var(--bg-card);
     padding: 3vw;
     display: flex;
@@ -129,7 +129,7 @@ main{
     text-align: left;
 }
 
-.task{
+.card{
     display: flex;
     flex-direction: column;
     padding: 1rem 1.5rem;

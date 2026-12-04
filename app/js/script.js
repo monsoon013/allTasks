@@ -6,26 +6,78 @@ const displayDoing = document.getElementById('displayDoing');
 const displayDone = document.getElementById('displayDone');
 
 
-let newTask = document.getElementById("createCard");
-let createTask = document.getElementById("createTask");
+let newCard = document.getElementById("createCard");
+let createCard = document.getElementById("newC");
 const form = document.getElementById('modal');
 let counter = 0;
 
-createTask.addEventListener("click", function(e){
+createCard.addEventListener('click', create);
+newCard.addEventListener('click', newC);
+
+
+function create(){
+    createCard.addEventListener('click', document.getElementById("newCard").classList.add('activo'))            
+};
+
+function newC(){
+    let title = document.createElement('h3');
+    let desc = document.createElement('p');
+    let newCard = document.createElement("div");
+    let newTasks = document.createElement('button');
+
+    newTasks.setAttribute('id', 'btnTask');
+    newTasks.innerHTML = "+ Tareas";
+    newCard.setAttribute("class", "card");
+    title.innerHTML = document.getElementById("nameCard").value;
+    desc.innerHTML = document.getElementById("descCard").value;
+    
+    if(document.getElementById("nameCard").value === ""){
+        document.getElementById("errorTit").style.display = 'flex';
+        return;
+    }else{
+        newCard.setAttribute('id', "tarjeta_" + counter++);
+        newCard.appendChild(title);
+        newCard.appendChild(desc);
+        newCard.appendChild(newTasks);
+        displayIdeas.appendChild(newCard);
+        document.getElementById("newCard").classList.remove('activo');  
+        
+        newTasks.addEventListener('click', addT);
+        let createT = document.getElementById('createTask');
+        createT.addEventListener('click', newT);
+        
+        
+    }
+    form.reset();
+}
+
+function addT(e){
+    e.target.closest('#btnTask');
+    document.getElementById("newTask").classList.add('activo');            
+}
+
+function newT(){
+    let list = document.createElement('ul');
+    let item = document.createElement('li');
+    let name = document.createElement('label');
+}
+
+
+/*createTask.addEventListener("click", function(e){
     e.preventDefault();
     document.getElementById("newTask").classList.add('activo');            
-});
+});*/
 
-newTask.addEventListener("click", function(e){
-    console.log("Añadir tarjeta")
+/*newTask.addEventListener("click", function(e){
     e.preventDefault();
     let title = document.createElement('h3');
     let desc = document.createElement('p');
     let newCard = document.createElement("div");
     let newTasks = document.createElement('button');
+
     newTasks.setAttribute('id', 'btnTask');
     newTasks.innerHTML = "+ Tareas";
-    newCard.setAttribute("class", "task displayIdeas");
+    newCard.setAttribute("class", "task");
     title.innerHTML = document.getElementById("nameTask").value;
     desc.innerHTML = document.getElementById("descTask").value;
     
@@ -39,11 +91,18 @@ newTask.addEventListener("click", function(e){
         newCard.appendChild(newTasks);
         displayIdeas.appendChild(newCard);
         document.getElementById("newTask").classList.remove('activo');
-        
+
+        let btnTask = document.getElementById('btnTask');
+        btnTask.addEventListener('click', function(e){
+            
+            console.log("hola");
+        })
+            
     }
     form.reset();
+
         
-});
+});*/
 
 
 const stateClass = {
@@ -62,9 +121,6 @@ const drake = dragula([
 ]);
 
 drake.on('drop', (el,target) =>{
-    console.log('drop', target.id);
     el.classList.remove(...Object.values(stateClass));
     el.classList.add(stateClass[target.id]);
 });
-
-
