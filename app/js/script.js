@@ -22,7 +22,10 @@ newTask.addEventListener("click", function(e){
     let title = document.createElement('h3');
     let desc = document.createElement('p');
     let newCard = document.createElement("div");
-    newCard.setAttribute("class", "task task-idea");
+    let newTasks = document.createElement('button');
+    newTasks.setAttribute('id', 'btnTask');
+    newTasks.innerHTML = "+ Tareas";
+    newCard.setAttribute("class", "task displayIdeas");
     title.innerHTML = document.getElementById("nameTask").value;
     desc.innerHTML = document.getElementById("descTask").value;
     
@@ -33,6 +36,7 @@ newTask.addEventListener("click", function(e){
         newCard.setAttribute('id', "tarjeta_" + counter++);
         newCard.appendChild(title);
         newCard.appendChild(desc);
+        newCard.appendChild(newTasks);
         displayIdeas.appendChild(newCard);
         document.getElementById("newTask").classList.remove('activo');
         
@@ -43,18 +47,11 @@ newTask.addEventListener("click", function(e){
 
 
 const stateClass = {
-    idea: 'task-idea',
-    todo: 'task-todo',
-    doing: 'task-doing',
-    done: 'task-done'
+    idea: 'displayIdeas',
+    todo: 'displayToDo',
+    doing: 'displayDoing',
+    done: 'displayDone'
 };
-
-console.log([
-    document.getElementById('displayIdeas'),
-    document.getElementById('displayToDo'),
-    document.getElementById('displayDoing'),
-    document.getElementById('displayDone')
-]);
 
 
 const drake = dragula([
@@ -65,8 +62,9 @@ const drake = dragula([
 ]);
 
 drake.on('drop', (el,target) =>{
+    console.log('drop', target.id);
     el.classList.remove(...Object.values(stateClass));
-    el.classList.add(clases[target.id]);
+    el.classList.add(stateClass[target.id]);
 });
 
 

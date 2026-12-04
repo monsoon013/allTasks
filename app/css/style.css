@@ -152,10 +152,10 @@ main{
     color: red;
 }
 
-.task-idea h3::before,
-.task-todo h3::before,
-.task-doing h3::before,
-.task-done h3::before{
+#displayIdeas h3::before,
+#displayToDo h3::before,
+#displayDoing h3::before,
+#displayDone h3::before{
     content: '';
     display: inline-block;
     width: 0.6em;
@@ -164,7 +164,15 @@ main{
     margin-right: 0.4em;
 }
 
-.task-idea h3::before {background: var(--bg-idea-tag);}
-.task-todo h3::before {background: var(--bg-todo-tag);}
-.task-doing h3::before {background: var(--bg-doing-tag);}
-.task-done h3::before {background: var(--bg-done-tag);}
+#displayIdeas h3::before {background: var(--bg-idea-tag);}
+#displayToDo h3::before {background: var(--bg-todo-tag);}
+#displayDoing h3::before {background: var(--bg-doing-tag);}
+#displayDone h3::before {background: var(--bg-done-tag);}
+
+
+#btnTask{
+    border: none;
+    background: none;
+    color: #ffffff9f;
+    
+}
