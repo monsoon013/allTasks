@@ -9,10 +9,12 @@ const displayDone = document.getElementById('displayDone');
 let newCard = document.getElementById("createCard");
 let createCard = document.getElementById("newC");
 const form = document.getElementById('modal');
+const formT = document.getElementById('modalT');
 let counter = 0;
 
 createCard.addEventListener('click', create);
 newCard.addEventListener('click', newC);
+document.getElementById('createTask').addEventListener('click', newT);
 
 
 function create(){
@@ -25,11 +27,12 @@ function newC(){
     let newCard = document.createElement("div");
     let newTasks = document.createElement('button');
     let newList = document.createElement('ul');
+    let space = document.createElement('hr');
 
-    newTasks.setAttribute('id', 'btnTask');
+    newTasks.setAttribute('class', 'btnTask');
     newTasks.innerHTML = "+ Tareas";
     newCard.setAttribute("class", "card");
-    newList.setAttribute('id', 'tList');
+    newList.setAttribute('class', 'task-list');
     title.innerHTML = document.getElementById("nameCard").value;
     desc.innerHTML = document.getElementById("descCard").value;
     
@@ -40,40 +43,43 @@ function newC(){
         newCard.setAttribute('id', "tarjeta_" + counter++);
         newCard.appendChild(title);
         newCard.appendChild(desc);
+        newCard.appendChild(space);
         newCard.appendChild(newList);
         newCard.appendChild(newTasks);
         displayIdeas.appendChild(newCard);
         document.getElementById("newCard").classList.remove('activo');  
         
         newTasks.addEventListener('click', addT);
-        let createT = document.getElementById('createTask');
-        createT.addEventListener('click', newT);
         
         
     }
     form.reset();
 }
 
+let actCard = null;
+
 function addT(e){
-    e.target.closest('.card');
+    actCard = e.target.closest('.card');
     document.getElementById("newTask").classList.add('activo');            
 }
 
+
 function newT(){
+    if(!actCard) return;
     let nameT = document.getElementById('nameTask').value;
     if("content" in document.createElement("template")){
-        let list = document.querySelector('#taskList'),
-            uls = list.content.querySelectorAll('.name-task');
-        console.log(nameT);
-        uls.textContent = nameT;
-        let lis = document.querySelector('#tList');
-        let clone = document.importNode(list.content, true);
-        lis.appendChild(clone);
-        
+        let temp = document.querySelector('#taskList');
+        let clone = temp.content.cloneNode(true);
+        clone.querySelector('.name-task').textContent = nameT;
+
+        actCard.querySelector('.task-list').appendChild(clone);
     }
-
-
+    document.getElementById('newTask').classList.remove('activo');
+    formT.reset();
+    actCard = null;
 }
+
+
 
 
 /*createTask.addEventListener("click", function(e){

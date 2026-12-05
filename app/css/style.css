@@ -180,3 +180,17 @@ main{
 .name-task{
     color: #fff;
 }
+
+
+.task {
+  list-style-type: none;
+}
+
+label {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.card hr {
+    margin: 1rem 0;
+}
