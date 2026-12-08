@@ -170,12 +170,14 @@ main{
 #displayDone h3::before {background: var(--bg-done-tag);}
 
 
-#btnTask{
+.btnTask{
     border: none;
     background: none;
     color: #ffffff9f;
-    
+    font-size: 0.9rem;
+    padding:1rem 0;
 }
+
 
 .name-task{
     color: #fff;

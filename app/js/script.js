@@ -25,7 +25,7 @@ function newC(){
     let title = document.createElement('h3');
     let desc = document.createElement('p');
     let newCard = document.createElement("div");
-    let newTasks = document.createElement('button');
+    let newTasks = document.createElement('a');
     let newList = document.createElement('ul');
     let space = document.createElement('hr');
 
@@ -143,3 +143,4 @@ drake.on('drop', (el,target) =>{
     el.classList.remove(...Object.values(stateClass));
     el.classList.add(stateClass[target.id]);
 });
+
