@@ -87,6 +87,7 @@ $patronTexto = '/^[\p{L}\s]+$/u'; //letras con acentos y espacios
             "username" => $user,
             "email" => $email,
             "passwordHash" => password_hash($psswd, PASSWORD_BCRYPT),
+            "rol" => 'user',
             "fecha" => new MongoDB\BSON\UTCDateTime()
         ];
 

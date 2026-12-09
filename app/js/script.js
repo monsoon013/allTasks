@@ -12,15 +12,15 @@ const estados = {
 };
 
 
-let btnConfirmar = document.getElementById("createCard");
-let btnAbrir = document.getElementById("newC");
+let btnConfirmar = document.getElementById("newC");
+let btnAbrir = document.getElementById("createCard");
 const form = document.getElementById('modal');
 const formT = document.getElementById('modalT');
 //let counter = 0;
 
 
-async function api(accion, metodo='GET', cuerpo, id){
-    let url = `api/cards.php?accion=${accion}`;
+async function api(archivo, accion, metodo='GET', cuerpo, id){
+    let url = `api/{archivo}.php?accion=${accion}`;
     if(id) url += `&id=${id}`;
     const res = await fetch(url,{
         method: metodo,
@@ -39,8 +39,8 @@ async function api(accion, metodo='GET', cuerpo, id){
 }
 
 
-btnConfirmar.addEventListener('click', create);
-btnAbrir.addEventListener('click', newC);
+btnAbrir.addEventListener('click', create);
+btnConfirmar.addEventListener('click', newC);
 document.getElementById('createTask').addEventListener('click', newT);
 
 
@@ -91,10 +91,10 @@ async function newC(){ //2026.12.09 -> Modificado para separar el back del front
         return;
     }
     try{
-        const card = await api('create', 'POST', {title, desc});
+        const card = await api('cards','create', 'POST', {title, desc});
         displayCard(card);
         document.getElementById('errorTit').style.display = 'none';
-        document.getElementById('nameCard').classList.remove('activo');
+        document.getElementById('newCard').classList.remove('activo');
         form.reset();
     }catch(duendeTarjetero){
         console.error(duendeTarjetero);
@@ -116,7 +116,7 @@ async function newT(){
     if(name === '')return;
 
     try{
-        const task = await api ('task', 'POST', {name}, card.dataset.id);
+        const task = await api ('cards','task', 'POST', {name}, card.dataset.id);
         displayTask(card.querySelector('.task-list'), task);
         document.getElementById('newTask').classList.remove('activo');
         formT.reset();
@@ -125,6 +125,7 @@ async function newT(){
         console.error(duendeDeLasTareas)
     }
 }
+
 
 
 
@@ -177,7 +178,9 @@ const statusCol = Object.fromEntries(
 
 
 
-const drake = dragula(Object.values(estados));
+const drake = dragula(Object.values(estados),{ //añadida la función moves para comprobar que PUEDE mover las tarjetas
+    moves: (el) => el.dataset.canMove === 'true'
+});
 
 let origin = null;
 
@@ -189,12 +192,62 @@ drake.on('drop', async(el,target, source) =>{
     if(target === source) return; //solo reordena en el caso de que sea en el mismo estado
     const back = origin; //copia local
     try{
-        await api('state', 'POST', {state: statusCol[target.id]}, el.dataset.id);
+        await api('cards','state', 'POST', {state: statusCol[target.id]}, el.dataset.id);
     }catch(duendeDrake){
         console.error(duendeDrake);
         back.source.insertBefore(el, back.next); //se devuelve al sitio en caso de error
     }
 });
+
+const profile = document.getElementById('profilePic');
+const userMenu = document.getElementById('userMenu');
+const userBtn = document.getElementById('userBtn');
+const userDropdown = document.getElementById('userDropdown');
+
+async function loadUser(){
+    try{
+        const res = await fetch('api/me.php');
+        const datos = await res.json();
+        if(!datos.user) return; 
+        if(datos.user) profileLink.textContent = `Hola, ${datos.user}`;
+        profileLink.hidden = true;
+        userMenu.hidden = false;
+    }catch(duendeUser){
+        console.error(duendeUser);
+    }
+}
+
+function toggleMenu(open){
+    userDropdown.hidden = !open;
+    userBtn.setAttribute('aria-expanded', open);
+};
+
+userBtn.addEventListener('click', () => toggleMenu(userDropdown.hidden));
+
+document.addEventListener('click', (e) =>{ //cerrar al hacer click fuera
+    if(!userMenu.contains(e.target)) toggleMenu(false);
+});
+
+document.getElementById('btnLogout').addEventListener('click', async () =>{
+    try{
+        const res = await fetch('api/logout.php', {method: 'POST'});
+        if(!res.ok) throw new Error('No se pudo cerrar la sesión');
+        window.location.href = 'login.php';
+    }catch(duendeSesion){
+        console.error(duendeSesion);
+    }
+});
+
+loadUser(); 
+
+//lógica para los proyectos
+
+let actProject = null;
+const projects = {};
+const selProject = document.getElementById('selProject');
+const btnShareProject = document.getElementById('btnShareProject');
+
+
 
 
 

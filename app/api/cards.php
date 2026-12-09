@@ -1,9 +1,24 @@
 <?php
-session_start(); //para arrancar la sesión del usuario
-require __DIR__ . '/../conexion.php';
+
+require __DIR__ . '/../auth.php';
 
 use MongoDB\BSON\ObjectId;
 use MongoDB\BSON\UTCDateTime;
+
+
+
+$u = requireAuth();
+$user = $u->_id;
+$admin = isAdmin($u);
+$users = $db->selectCollection('users'); // $db-> conexion.php
+$projects = $db->selectCollection('projects');
+$cards = $db->selectCollection('cards');
+
+$accion = $_GET['accion'] ?? '';
+$datos = json_decode(file_get_contents('php://input'), true) ?? [];
+
+
+/*2026.12.09 -> adaptado a la cookie de JWT. Es decir sin sesiones de PHP
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -17,9 +32,6 @@ function err (string $mensaje, int $codigo): void{
     res(['error' => $mensaje], $codigo);
 };
 
-if (empty($_SESSION['user_id'])){
-    error('El usuario no está autenticado', 401);
-};
 
 $user = new Object($_SESSION['user_id']);
 
@@ -132,6 +144,8 @@ switch($action){
         err('La acción no es valida', 400);
     
 }
+*/
+
 
 
 

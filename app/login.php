@@ -25,6 +25,12 @@
         <div class="profile">
             <button id="newC">Nueva Tarea</button>
             <a href="login.php" id="profilePic">Profile</a>
+            <div id="userMenu" hidden>
+                <button type="button" id="userBtn" aria-haspopup="true" aria-expanded="false"></button>
+                <ul id="userDropdown" hidden>
+                    <li><button type="button" id="btnLogout">Cerrar sesión</button></li>
+                </ul>
+            </div>
         </div>
     </header>
     <main>

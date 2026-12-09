@@ -18,6 +18,7 @@ spl_autoload_register(function (string $clase){
 
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
+use MongoDB\BSON\ObjectId;
 
 const TOKEN_TTL = 7200; //duración de 2 horas
 
@@ -74,7 +75,7 @@ function close_sesion():void{
     setcookie('token', '', cookie_options(time() - 3600));
 }
 
-/*function ob_rol(string $rol): object {
+function ob_rol(string $rol): object {
     $u = actual_user();
     if(!$u){
         http_response_code(401);
@@ -88,7 +89,7 @@ function close_sesion():void{
         exit;
     }
     return $u;
-}*/
+}
 
 function fail(int $codigo, string $mensaje): never { //la función nunca devuelve el control, siempre termina con exit.
     http_response_code($codigo);
@@ -105,11 +106,62 @@ function requireAuth():object{ //devuelve la función
     return $u;
 }
 
-/*function requireAdmin():object {
+function requireAdmin():object {
     $usuario = requireAuth();
     if(($usuario->rol ?? null) !== 'admin'){
         fail(403, 'No tienes permisos');
     }
     return $usuario;
-}*/
-?>
+}
+
+function res ($datos, int $codigo = 200):never{
+    http_response_code($codigo);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($datos);
+    exit;
+};
+//función para agilizar el código
+function err (string $mensaje, int $codigo): never{
+    res(['error' => $mensaje], $codigo);
+};
+
+function toID(string $s):ObjectId{
+    try{
+        return new ObjectId($s);
+    }catch(Throwanle $e){
+        err(`El ID ${s} no es válido`, 400);
+    }
+};
+
+function isAdmin(object $u): bool {
+    return ($u->rol ?? 'user') === 'admin';
+};
+
+function inList(array $list, ObjectId $id):bool{
+    foreach($list as $x){
+        if((string) $x === (string) $id) return true,
+    }
+    return false;
+};
+
+function isMember(array $project, ObjectId $userId):bool{
+    return inList($project['members'] ?? [], $userId);
+};
+
+function canManage(array $project, ObjectId $userId, bool $admin): bool {
+    return $admin || (string) $project['owner'] === (string) $userId;
+};
+
+function cardRights (array $card, ?array $project, ObjectId $userId, bool $admin):array{
+    if ($project === null) {
+        $own = (string) $card['user'] === (string) $userId;
+        return ['view' => $own, 'move' => $own, 'share' => false];
+    }
+
+    $manage = canManage($project, $userId, $admin);
+    return[
+        'view' => $manage || inList($card['members'] ?? [], $userId),
+        'move' => $manage,
+        'share' => $manage,
+    ];
+};

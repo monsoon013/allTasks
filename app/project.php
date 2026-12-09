@@ -25,7 +25,16 @@
         </nav>
         <div class="profile">
             <button id="newC">Nueva Tarea</button>
+            <select id="selProject"><option value="">Personales</option></select>
+            <button id="btnNewProject">+ Proyecto</button>
+            <button id="btnShareProject">Compartir proyecto</button>
             <a href="login.php" id="profilePic">Profile</a>
+            <div id="userMenu" hidden>
+                <button type="button" id="userBtn" aria-haspopup="true" aria-expanded="false"></button>
+                <ul id="userDropdown" hidden>
+                    <li><button type="button" id="btnLogout">Cerrar sesión</button></li>
+                </ul>
+            </div>
         </div>
     </header>
 
@@ -96,6 +105,12 @@
             </label>
         </li>
     </template>
+
+    <div id="sharedModal">
+        <input id="shareUser" placeholder="Introduce el nombre de usuario">
+        <p id="shareError"></p>
+        <button id='btnShare'>Compartir</button>
+    </div>
 
     <script src='https://cdn.jsdelivr.net/npm/dragula@3.7.3/dist/dragula.min.js'></script>
     <script src="js/script.js"></script>

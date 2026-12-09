@@ -23,7 +23,13 @@
             </ul>
         </nav>
         <div class="profile">
-            <a href="#" id="profilePic"></a>
+            <a href="login.php" id="profilePic"></a>
+            <div id="userMenu" hidden>
+                <button type="button" id="userBtn" aria-haspopup="true" aria-expanded="false"></button>
+                <ul id="userDropdown" hidden>
+                    <li><button type="button" id="btnLogout">Cerrar sesión</button></li>
+                </ul>
+            </div>
         </div>
     </header>
     
