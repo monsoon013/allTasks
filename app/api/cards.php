@@ -38,6 +38,7 @@ function toJSON(array $t): array{
         'title' => $t['titulo'],
         'desc' => $t['desc'] ?? '',
         'state' => $t['estado'],
+        'members' => array_map('strval', $t['members']??[]),
         'proyect' => isset($t['proyecto']) ? (string) $t['proyecto'] : null,
         'tasks' => array_map(fn($x) =>[ //array_map -> recorre las tareas embebidas. fn-> función flecha 
             '_id' => (string) $x['_id'],
@@ -58,7 +59,7 @@ function idCard():ObjectId{ //Lee el id de la URL y lo convierte en un Objeto
 
 switch($action){
     case 'list':
-        $list = $cards->find(['usuario' => $user])->toArray();
+        $list = $cards->find(['members' => $user])->toArray();
         res(array_map('toJSON', $list));
     case 'create':
         $title = trim($datos['title'] ?? '');
@@ -67,7 +68,8 @@ switch($action){
             'title' => $title,
             'desc' => trim($datos['desc'] ?? ''),
             'state' => 'idea',
-            'user' => $user,
+            'admin' => $user,
+            'members' => [$user],
             'project' => null,
             'tasks' => [],
             'created' => new UTCDateTime(),
@@ -86,7 +88,7 @@ switch($action){
             'completed' => false,
         ];
         $res = $cards->updateOne(
-            ['_id' => idCard(), 'user' => $user], //evita que alguien modifique tarjetas personas que tengan el id 
+            ['_id' => idCard(), 'members' => $user], //evita que alguien modifique tarjetas personas que tengan el id 
             ['$push' => ['tasks' => $task]] //Añade la tarea al final del array
         );
         if($res->getMatchedCount() === 0)err('No se ha encontrado la tarjeta indicada', 401);
@@ -103,11 +105,29 @@ switch($action){
             err('El estado no es válido', 400);
         };
         $res = $cards->updateOne(
-            ['_id' => idCard(), 'user' => $user],
+            ['_id' => idCard(), 'members' => $user],
             ['$set' => ['state' => $state]]
         );
         if($res->getMatchedCount() === 0)err('La tarjeta no se ha encontrado', 404);
         res(['ok' => true]);
+
+    case 'share':
+        $username = trim($datos['user'] ?? '');
+        if($username === '')err('No has introducido el nombre de usuario', 400);
+
+        $users = $db->selectCollection('users');
+        $invited = $users->findOne(['user' => $username]);
+        if(!$invited)err('No figura ningún usuario con ese username', 404);
+        $res = $cards->updateOne(
+            ['_id' => idCard(), 'user' => $user],
+            ['$addToSet' => ['members' => $invited['_id']]]
+        );
+        if($res->getMatchedCount() === 0) err('La tarjeta no se ha encontrado', 404);
+
+        res([
+            '_id' =>(string) $invited['_id'],
+            'user' => $invited['user'],
+        ]);
     default:
         err('La acción no es valida', 400);
     
