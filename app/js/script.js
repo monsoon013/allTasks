@@ -57,6 +57,12 @@ function displayTask(list, task){
     clone.querySelector('.name-task').textContent = task.name;
     list.appendChild(clone);
 
+    const check = clone.querySelector('.check-task');
+    check.checked=!!task.completed;
+    check.addEventListener('change', () => toggleTask(check, item));
+
+    list.appendChild(clone);
+
 }
 function displayCard(tarjeta){
     const card = document.createElement('div');
@@ -240,14 +246,67 @@ document.getElementById('btnLogout').addEventListener('click', async () =>{
 
 loadUser(); 
 
-//lógica para los proyectos
+//lógica para los proyectos y carga
 
 let actProject = null;
 const projects = {};
 const selProject = document.getElementById('selProject');
 const btnShareProject = document.getElementById('btnShareProject');
 
+function addProject(p){
+    projects[p._id] = p;
+    const opt = document.createElement('option');
+    opt.value = p._id;
+    opt.textContent = p.name;
+    selProject.appendChild(opt);
+}
 
+async function loadProjects(){
+    const list =await api('projects', 'list');
+    if(!list)return;
+    list.forEach(addProject);
+};
 
+async function loadCards() {
+    const idPro = actProject;
+    const list = await api('cards', 'list', 'GET', undefined, idPro || undefined);
+    if(!list || idPro !== actProject) return;
+    document.querySelectorAll('.card').forEach(c=> c.remove());
+    list.forEach(displayCard);
+};
+
+function updateBtns(){
+    const p = actProject ? projects[actProject] : null;
+    btnAbrir.style.display = (!p && p.canShare) ? '' : 'none';
+    btnShareProject.style.display= (p && p.canShare) ? '' : 'none';
+};
+
+async function openProject(id){
+    actProject = id || null;
+    selProject.value = id || '';
+    updateBtns();
+    try{
+        await loadCards();
+    }catch(duendeProjects){
+        console.error(duendeProjects);
+    }
+};
+
+selProject.addEventListener('change', () => openProject(selProject.value));
+
+(async () =>{
+    try{
+        await loadProjects();
+        await loadCards(null);
+    }catch(duendeArranque){
+        console.error(duendeArranque);
+    }
+})();
+
+async function newP(){
+    const name = document.getElementById('nameProject').value.trim();
+    if(name === '')return;
+
+}
 
 

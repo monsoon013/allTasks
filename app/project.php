@@ -100,7 +100,7 @@
     <template id="taskList">
         <li class="task">
             <label>
-                <input type="checkbox">
+                <input type="checkbox" class='check-task'>
                 <p class="name-task"></p>
             </label>
         </li>
