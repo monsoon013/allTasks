@@ -1,0 +1,6 @@
+{
+    "require": {
+        "mongodb/mongodb": "^2.5",
+        "firebase/php-jwt": "^7.3"
+    }
+}
